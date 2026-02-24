@@ -49,7 +49,7 @@ try {
         $capCounts[(int)$r['player_id']] = (int)$r['c'];
     }
 
-    // who gets most cards bonus (+3) if not tie
+    // who gets most cards bonus +3
     $bonus = [$p1 => 0, $p2 => 0];
     if ($capCounts[$p1] > $capCounts[$p2]) $bonus[$p1] = 3;
     if ($capCounts[$p2] > $capCounts[$p1]) $bonus[$p2] = 3;
@@ -74,7 +74,7 @@ try {
         if ($c === '10D') $has10D[$pid] = 1;
 
         $rank = card_rank($c);
-        // +1 για K/Q/J/10, αλλά το 10D μετρά ξεχωριστά 
+        // +1 for K/Q/J/10, 10D
         if (in_array($rank, ['K','Q','J','10'], true)) {
             if ($c !== '10D') {
                 $fig10[$pid] += 1;
@@ -105,7 +105,7 @@ try {
             (20 * $xeriJ[$pid]);
     }
 
-    // update scores table with breakdown
+    // update scores table
     $upd = $pdo->prepare("
       UPDATE scores
       SET most_cards_bonus=?,
@@ -140,7 +140,7 @@ try {
         'ok' => true,
         'game_id' => $GAME_ID,
         'status' => 'finished',
-        'winner' => $winner, // null αν ισοπαλία
+        'winner' => $winner,
         'final_scores' => [
             [
                 'player_id' => $p1,

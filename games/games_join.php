@@ -7,7 +7,7 @@ require_once __DIR__ . '/../helpers/session_helper.php';
 
 $player2Id = require_login();
 
-// Παίρνουμε $GAME_ID από το index.php route
+// game id from index
 if (!isset($GAME_ID) || $GAME_ID <= 0) {
     json_response(['ok' => false, 'error' => 'INVALID_GAME_ID'], 400);
 }
@@ -18,7 +18,7 @@ function build_deck(): array {
     $deck = [];
     foreach ($suits as $s) {
         foreach ($ranks as $r) {
-            $deck[] = $r . $s; // π.χ. 10H
+            $deck[] = $r . $s;
         }
     }
     return $deck;
@@ -58,7 +58,7 @@ try {
     $stmt = $pdo->prepare("UPDATE games SET status='active', player2_id=?, turn_player_id=? WHERE id=?");
     $stmt->execute([$player2Id, $player1Id, $GAME_ID]);
 
-    // Καθαρισμός (αμυντικά, αν ξανατρέξει)
+    // clear
     $pdo->prepare("DELETE FROM deck_cards WHERE game_id=?")->execute([$GAME_ID]);
     $pdo->prepare("DELETE FROM hands WHERE game_id=?")->execute([$GAME_ID]);
     $pdo->prepare("DELETE FROM table_cards WHERE game_id=?")->execute([$GAME_ID]);
@@ -78,7 +78,7 @@ try {
     while (count($table) < 4 && count($deck) > 0) {
         $c = array_shift($deck);
         if (is_jack($c)) {
-            // βάλε τον Βαλέ πίσω στο τέλος και τράβα άλλον
+            // if jack
             $deck[] = $c;
             continue;
         }
@@ -86,7 +86,6 @@ try {
     }
 
     if (count($table) < 4) {
-        // πολύ σπάνιο/απίθανο
         $pdo->rollBack();
         json_response(['ok' => false, 'error' => 'DEAL_ERROR', 'message' => 'Could not place 4 initial table cards.'], 500);
     }
@@ -96,7 +95,7 @@ try {
     foreach ($p1hand as $c) $stmtHand->execute([$GAME_ID, $player1Id, $c]);
     foreach ($p2hand as $c) $stmtHand->execute([$GAME_ID, $player2Id, $c]);
 
-    // Insert table pile with positions 1..4
+    // Insert table
     $stmtTable = $pdo->prepare("INSERT INTO table_cards (game_id, card, position) VALUES (?, ?, ?)");
     $pos = 1;
     foreach ($table as $c) {
@@ -138,18 +137,18 @@ try {
         ],
         'initial' => [
             'table_count' => 4,
-            'table_top' => $table[count($table)-1], // κορυφή στοίβας = τελευταίο
+            'table_top' => $table[count($table)-1], top card
             'deck_count' => count($deck)
         ]
     ]);
 
-    // POST /games -> create game
+    //create game
 if ($method === 'POST' && $path === '/games') {
     require_once __DIR__ . '/games/games_create.php';
     exit;
 }
 
-// POST /games/{id}/join -> join game
+//join game
 if ($method === 'POST' && preg_match('#^/games/(\d+)/join$#', $path, $m)) {
     $GAME_ID = (int)$m[1];
     require_once __DIR__ . '/games/games_join.php';

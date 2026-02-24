@@ -9,7 +9,7 @@ $player1Id = require_login();
 
 $pdo = db();
 
-// Ένας παίκτης να μην ανοίγει 10 games κατά λάθος
+// 1 game per player
 $stmt = $pdo->prepare("SELECT id FROM games WHERE status='waiting' AND player1_id=? LIMIT 1");
 $stmt->execute([$player1Id]);
 $existing = $stmt->fetchColumn();

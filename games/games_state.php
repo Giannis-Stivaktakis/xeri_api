@@ -37,7 +37,7 @@ $stmt = $pdo->prepare("SELECT COUNT(*) AS c FROM deck_cards WHERE game_id=?");
 $stmt->execute([$GAME_ID]);
 $deckCount = (int)($stmt->fetch()['c'] ?? 0);
 
-// Table cards (ordered)
+// Table cards
 $stmt = $pdo->prepare("SELECT position, card FROM table_cards WHERE game_id=? ORDER BY position ASC");
 $stmt->execute([$GAME_ID]);
 $table = $stmt->fetchAll();
@@ -45,12 +45,12 @@ $table = $stmt->fetchAll();
 $tableCount = count($table);
 $tableTop = $tableCount > 0 ? $table[$tableCount - 1]['card'] : null;
 
-// Viewer hand
+// View hand
 $stmt = $pdo->prepare("SELECT card FROM hands WHERE game_id=? AND player_id=? ORDER BY card ASC");
 $stmt->execute([$GAME_ID, $viewerId]);
 $hand = array_map(fn($r) => $r['card'], $stmt->fetchAll());
 
-// Scores (current totals + xeri counters)
+// Scores
 $stmt = $pdo->prepare("
     SELECT s.player_id, p.name, s.xeri_count, s.xeri_jack_count, s.total_score
     FROM scores s

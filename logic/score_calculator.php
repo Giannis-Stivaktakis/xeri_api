@@ -35,7 +35,7 @@ function calculate_and_store_final_scores(PDO $pdo, int $gameId): array
         $capCounts[(int)$r['player_id']] = (int)$r['c'];
     }
 
-    // most cards bonus (+3) if not tie
+    // most cards bonus
     $bonus = [$p1 => 0, $p2 => 0];
     if ($capCounts[$p1] > $capCounts[$p2]) $bonus[$p1] = 3;
     if ($capCounts[$p2] > $capCounts[$p1]) $bonus[$p2] = 3;
@@ -108,7 +108,7 @@ function calculate_and_store_final_scores(PDO $pdo, int $gameId): array
         ]);
     }
 
-    // winner (null if tie)
+    // winner
     $winner = null;
     if ($total[$p1] > $total[$p2]) $winner = ['player_id'=>$p1,'name'=>$g['p1_name']];
     elseif ($total[$p2] > $total[$p1]) $winner = ['player_id'=>$p2,'name'=>$g['p2_name']];

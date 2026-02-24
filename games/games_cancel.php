@@ -35,7 +35,7 @@ try {
         json_response(['ok' => false, 'error' => 'NOT_A_PLAYER'], 403);
     }
 
-    // Allow cancel only if game is waiting or active (your choice)
+    //cancel game if is waiting or active
     if (!in_array($g['status'], ['waiting','active'], true)) {
         $pdo->rollBack();
         json_response([
@@ -45,7 +45,7 @@ try {
         ], 400);
     }
 
-    // Cancel the game (no winner)
+    // Cancel the game
     $stmt = $pdo->prepare("
         UPDATE games
         SET status='cancelled',

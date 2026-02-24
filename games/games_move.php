@@ -93,7 +93,7 @@ try {
     if ($canCapture) {
         $action = 'capture';
 
-        // xeri condition: exactly 1 card was on table before capture
+        // xeri if 1 card was on table before capture
         if ($tableCountBefore === 1) {
             $xeri = true;
             if ($isJack) $xeriJack = true;
@@ -114,7 +114,7 @@ try {
         // update last capture
         $pdo->prepare("UPDATE games SET last_capture_player_id=? WHERE id=?")->execute([$playerId, $GAME_ID]);
 
-        // update score counters (xeri only for now; total recalculated at end)
+        // update score counters
         if ($xeri) {
             if ($xeriJack) {
                 $pdo->prepare("UPDATE scores SET xeri_jack_count = xeri_jack_count + 1 WHERE game_id=? AND player_id=?")
@@ -169,7 +169,7 @@ try {
         $deckCount = (int)($stmt->fetch()['c'] ?? 0);
 
         if ($deckCount > 0) {
-            // deal up to 6 each, alternating for fairness
+            // deal up to 6 each
             $redeal = true;
 
             $stmtDeck = $pdo->prepare("SELECT position, card FROM deck_cards WHERE game_id=? ORDER BY position ASC");
@@ -183,7 +183,7 @@ try {
 
             $dealToP1 = [];
             $dealToP2 = [];
-            $turn = 0; // 0->p1, 1->p2
+            $turn = 0;
             while (count($newDeck) > 0 && (count($dealToP1) < 6 || count($dealToP2) < 6)) {
                 $c = array_shift($newDeck);
 

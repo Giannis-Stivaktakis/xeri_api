@@ -4,7 +4,7 @@
 function start_app_session(): void
 {
     if (session_status() === PHP_SESSION_NONE) {
-        // Για να δουλεύουν σωστά τα cookies στο localhost
+        //for cookies localhost
         session_name('XERI_SESS');
         session_start();
     }
@@ -24,7 +24,7 @@ function require_login(): int
 {
     $pid = get_logged_in_player_id();
     if (!$pid) {
-        // 401 Unauthorized
+        //Unauthorized
         http_response_code(401);
         header('Content-Type: application/json; charset=utf-8');
         echo json_encode([
