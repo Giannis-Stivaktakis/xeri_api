@@ -221,7 +221,7 @@ try {
         }
     }
 
-    // END-GAME check: deck empty and both hands empty
+    // END-GAME check
     $stmt = $pdo->prepare("SELECT COUNT(*) AS c FROM deck_cards WHERE game_id=?");
     $stmt->execute([$GAME_ID]);
     $deckRemain = (int)($stmt->fetch()['c'] ?? 0);

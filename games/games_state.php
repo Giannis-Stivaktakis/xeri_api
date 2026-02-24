@@ -37,7 +37,7 @@ $stmt = $pdo->prepare("SELECT COUNT(*) AS c FROM deck_cards WHERE game_id=?");
 $stmt->execute([$GAME_ID]);
 $deckCount = (int)($stmt->fetch()['c'] ?? 0);
 
-// Table cards
+//Table cards
 $stmt = $pdo->prepare("SELECT position, card FROM table_cards WHERE game_id=? ORDER BY position ASC");
 $stmt->execute([$GAME_ID]);
 $table = $stmt->fetchAll();
